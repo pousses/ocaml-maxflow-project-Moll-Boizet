@@ -29,7 +29,7 @@ let () =
 
   (* Open file *)
   let graph = from_file infile in
-
+  
 
   let b = ford_fulkerson_string (gmap graph int_of_string) source sink in
 
