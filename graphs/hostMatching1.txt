@@ -1,0 +1,24 @@
+%% Test Graph 1 of Host Matching
+
+%% Hackers
+
+%% Disponibility for Friday, Saturday
+
+hacker 1 0
+hacker 1 0
+hacker 0 1
+hacker 0 1
+hacker 1 1
+hacker 1 1
+hacker 1 1
+hacker 1 1
+hacker 1 1
+
+%% Hosts
+
+%% Number of hackers that can join them for Friday, Saturday
+
+host 2 0
+host 0 3
+host 2 1
+host 1 0
