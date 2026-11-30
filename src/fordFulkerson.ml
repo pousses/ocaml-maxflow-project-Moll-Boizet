@@ -71,9 +71,9 @@ let ford_fulkerson_string g x y =
 
 
 
-let rec ford_fulkerson_ini g x y = 
+let rec _ford_fulkerson_ini g x y = 
   match find_path g x y with
       | None -> g
-      | Some l -> ford_fulkerson_ini (modife_graphe g (path_mini (min_on_path l) l)) x y
+      | Some l -> _ford_fulkerson_ini (modife_graphe g (path_mini (min_on_path l) l)) x y
 
 
