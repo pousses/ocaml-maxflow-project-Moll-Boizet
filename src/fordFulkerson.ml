@@ -38,7 +38,7 @@ let rec modife_graphe g = function
   | [] -> g
   | {src = x;tgt = y;lbl = z}::rest -> modife_graphe (add_arc (add_arc g y x (z)) x y (-z)) rest
 
-(*
+
 let ford_fulkerson g x y = 
   let rec temp_ford_fulkerson g x y =
     match find_path g x y with
@@ -49,9 +49,9 @@ let ford_fulkerson g x y =
   let g2 = temp_ford_fulkerson g x y in
 
   let temp accu x = 
-    Printf.printf "etape inter %d %d %d \n" x.src x.tgt x.lbl;
+    Printf.printf "etape inter %d %d %d \n" x.src x.tgt x.lbl ;
     match find_arc g2 x.tgt x.src with
-      | None -> accu
+      | None -> add_arc accu x.src x.tgt 0 
       | Some y -> add_arc accu x.src x.tgt y.lbl 
   in
   
@@ -68,12 +68,12 @@ let ford_fulkerson_string g x y =
   in
   
   e_fold g2 temp (clone_nodes (gmap g string_of_int))
-*)
 
 
-let rec ford_fulkerson g x y = 
+
+let rec ford_fulkerson_ini g x y = 
   match find_path g x y with
       | None -> g
-      | Some l -> Printf.printf "etape inter %d %d %d \n" (List.hd l).src (List.hd l).tgt (List.hd l).lbl ;ford_fulkerson (modife_graphe g (path_mini (min_on_path l) l)) x y
+      | Some l -> ford_fulkerson_ini (modife_graphe g (path_mini (min_on_path l) l)) x y
 
 

@@ -23,17 +23,17 @@ let () =
   and outfile = Sys.argv.(4)
   
   (* These command-line arguments are not used for the moment. *)
-  and _source = int_of_string Sys.argv.(2)
-  and _sink = int_of_string Sys.argv.(3)
+  and source = int_of_string Sys.argv.(2)
+  and sink = int_of_string Sys.argv.(3)
   in
 
   (* Open file *)
   let graph = from_file infile in
 
 
-  let b = ford_fulkerson (gmap graph int_of_string) 0 5 in
+  let b = ford_fulkerson_string (gmap graph int_of_string) source sink in
 
-  let () = export outfile (gmap b string_of_int) in
+  let () = export outfile b in
 
 
   ()
